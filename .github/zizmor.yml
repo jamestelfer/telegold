@@ -1,0 +1,11 @@
+# zizmor policy for consuming chinmina/.github's shared release workflows.
+#
+# Consumers reference chinmina/.github reusable workflows at @verified-actions
+# (a moving branch fast-forwarded only to reviewed commits); third-party
+# actions remain pinned to full commit SHAs.
+rules:
+  unpinned-uses:
+    config:
+      policies:
+        chinmina/.github/*: ref-pin
+        "*": hash-pin
