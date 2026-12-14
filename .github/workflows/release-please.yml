@@ -1,0 +1,17 @@
+# .github/workflows/release-please.yml
+name: release-please
+
+on:
+  push:
+    branches: [master]
+
+permissions: {}
+
+jobs:
+  release-please:
+    permissions:
+      contents: read # read the release-please config
+      id-token: write # octo-sts token exchange
+    uses: chinmina/.github/.github/workflows/release-please.yml@verified-actions
+    with:
+      token-source: octo-sts

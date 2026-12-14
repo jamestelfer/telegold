@@ -1,0 +1,19 @@
+# .github/workflows/release.yml
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+jobs:
+  release:
+    permissions:
+      contents: write # upload source archives and publish the release
+      id-token: write # octo-sts token exchange and keyless attestation
+      attestations: write # record build provenance
+    uses: chinmina/.github/.github/workflows/library-release.yml@verified-actions
+    with:
+      token-source: octo-sts
+      just-target: test
